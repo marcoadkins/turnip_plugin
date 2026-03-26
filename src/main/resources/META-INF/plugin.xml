@@ -1,0 +1,32 @@
+<idea-plugin>
+    <id>com.github.turnip.support</id>
+    <name>Turnip Step Support</name>
+    <version>0.1.0</version>
+    <vendor url="https://github.com/marcoadkins/turnip_plugin">marcoadkins</vendor>
+
+    <description><![CDATA[
+        Provides CMD-click navigation, autocomplete, and step definition support
+        for Turnip-style step definitions in RubyMine. Integrates with the Gherkin
+        plugin to resolve Turnip <code>step 'text' do</code> patterns from .feature files.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>gherkin</depends>
+    <depends>org.jetbrains.plugins.ruby</depends>
+
+    <extensions defaultExtensionNs="org.jetbrains.plugins.cucumber.steps">
+        <cucumberJvmExtensionPoint
+                implementation="com.github.turnip.extensions.TurnipCucumberExtension"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectConfigurable
+                parentId="tools"
+                instance="com.github.turnip.settings.TurnipSettingsConfigurable"
+                id="com.github.turnip.settings.TurnipSettingsConfigurable"
+                displayName="Turnip Support"/>
+        <projectService
+                serviceImplementation="com.github.turnip.settings.TurnipSettingsState"/>
+    </extensions>
+</idea-plugin>
+
